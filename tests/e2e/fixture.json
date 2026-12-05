@@ -1,0 +1,135 @@
+{
+ "profile": {
+  "personal": {
+   "first_name": "Asha",
+   "middle_name": "",
+   "last_name": "Rao",
+   "preferred_name": "Asha",
+   "date_of_birth": "1996-04-09",
+   "gender": "Female",
+   "marital_status": "Single",
+   "nationality": "Indian",
+   "fathers_name": "Krishna Rao"
+  },
+  "contact": {
+   "email": "asha.rao@example.com",
+   "phone_country_code": "+91",
+   "phone": "9876543210",
+   "alternate_phone": "",
+   "current_city": "Bengaluru",
+   "current_state": "Karnataka",
+   "country": "India",
+   "address_line1": "12, 4th Cross, Indiranagar",
+   "address_line2": "",
+   "pincode": "560038",
+   "hometown": "Mysuru",
+   "permanent_address": "45, Temple Road, Mysuru, Karnataka 570001",
+   "linkedin_url": "https://www.linkedin.com/in/asha-rao-example",
+   "github_url": "https://github.com/asha-rao-example",
+   "portfolio_url": ""
+  },
+  "experience": {
+   "current_company": "Acme Technologies",
+   "current_designation": "Software Engineer II",
+   "total_experience_years": "4.5",
+   "relevant_experience_years": "4",
+   "current_industry": "Software",
+   "skills": "JavaScript, React, Node.js, SQL"
+  },
+  "education": [
+   {
+    "level": "10th",
+    "degree": "SSC",
+    "specialization": "",
+    "institution": "Kendriya Vidyalaya",
+    "board_university": "CBSE",
+    "year_of_passing": "2012",
+    "score_type": "Percentage",
+    "score_value": "91.2",
+    "cgpa_scale": "10"
+   },
+   {
+    "level": "12th",
+    "degree": "HSC",
+    "specialization": "PCM",
+    "institution": "Kendriya Vidyalaya",
+    "board_university": "CBSE",
+    "year_of_passing": "2014",
+    "score_type": "Percentage",
+    "score_value": "88.4",
+    "cgpa_scale": "10"
+   },
+   {
+    "level": "Bachelor's",
+    "degree": "B.Tech",
+    "specialization": "Computer Science",
+    "institution": "NIT Trichy",
+    "board_university": "NIT Trichy",
+    "year_of_passing": "2018",
+    "score_type": "CGPA",
+    "score_value": "8.4",
+    "cgpa_scale": "10"
+   }
+  ],
+  "compensation": {
+   "current_ctc_lpa": "12.5",
+   "current_fixed_lpa": "11",
+   "current_variable_lpa": "1.5",
+   "expected_ctc_lpa": "18",
+   "expected_ctc_negotiable": "Yes"
+  },
+  "notice": {
+   "notice_period": "30",
+   "last_working_day": "",
+   "notice_negotiable": "Yes",
+   "offer_in_hand": "No"
+  },
+  "preferences": {
+   "willing_to_relocate": "Yes",
+   "preferred_locations": [
+    "Bengaluru",
+    "Hyderabad",
+    "Pune"
+   ],
+   "work_mode": "Hybrid",
+   "office_ok": "Yes",
+   "shift_ok": "Yes",
+   "night_shift_ok": "No",
+   "travel_ok": "Yes",
+   "contract_ok": "No"
+  },
+  "screening": {
+   "work_authorized_india": "Yes",
+   "requires_sponsorship": "No",
+   "how_heard": "LinkedIn",
+   "disability": "No",
+   "over_18": "Yes",
+   "background_check_ok": "Yes",
+   "previously_employed_here": "No",
+   "relatives_at_company": "No"
+  },
+  "extra": {
+   "pan_number": "",
+   "standing_backlogs": "0",
+   "education_gap": "No"
+  },
+  "default_cover_letter": "Dear Hiring Team,\nI am excited to apply. I bring 4.5 years of product engineering experience.\nRegards, Asha"
+ },
+ "qa_bank": [
+  {
+   "label_variants": [
+    "Why are you looking for a change?",
+    "Reason for job change"
+   ],
+   "answer": "Looking for a larger scope and ownership of product features.",
+   "type": "textarea"
+  },
+  {
+   "label_variants": [
+    "Are you comfortable working from office 5 days a week?"
+   ],
+   "answer": "Yes",
+   "type": "radio"
+  }
+ ]
+}

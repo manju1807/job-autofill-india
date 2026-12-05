@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens — lavender + grey, 60/30/10.
+ * Stored as RGB channels so Tailwind alpha modifiers (bg-primary/90) work.
+ * `:host` makes the same tokens apply inside the in-page Sheet's shadow root.
+ *
+ * Mapping to shadcn's semantic names:
+ *   background  #FAFAFC  60% base layer
+ *   surface     #F3F2F8  60% elevated layer (tab strips, table headers, hover)
+ *   card/popover/input #FFFFFF, border #E5E4EC          30% components
+ *   secondary/muted #EDEDF2 (grey ghost buttons, inactive tabs, stripes)
+ *   accent      #F3F2F8  shadcn uses "accent" for HOVER fills, so it is grey here —
+ *                        hovers must never turn lavender
+ *   primary     #7C6CD9  10% brand: primary button, active tab, focus ring, links, FAB
+ *   brand-soft  #EFEBFA  small highlights: badges, selected rows
+ */
+@layer base {
+  :root,
+  :host {
+    --bg-base: 250 250 252;
+    --bg-elevated: 243 242 248;
+    --background: var(--bg-base);
+    --foreground: 39 39 42;
+    --surface: var(--bg-elevated);
+    --card: 255 255 255;
+    --card-foreground: 39 39 42;
+    --popover: 255 255 255;
+    --popover-foreground: 39 39 42;
+    --primary: 124 108 217;
+    --primary-hover: 107 91 199;
+    --primary-foreground: 255 255 255;
+    --brand-soft: 239 235 250;
+    --secondary: 237 237 242;
+    --secondary-foreground: 39 39 42;
+    --muted: 237 237 242;
+    --muted-foreground: 113 113 122;
+    --disabled: 161 161 170;
+    --accent: var(--bg-elevated);
+    --accent-foreground: 39 39 42;
+    --destructive: 220 38 38;
+    --destructive-foreground: 255 255 255;
+    --border: 229 228 236;
+    --input: 229 228 236;
+    --ring: 124 108 217;
+    --success: 16 185 129;
+    --success-soft: 240 253 244;
+    --warning: 245 158 11;
+    --warning-soft: 255 247 237;
+    --skipped: 156 163 175;
+    --skipped-soft: 244 244 245;
+    --radius: 12px;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 14px;
+    line-height: 1.45;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

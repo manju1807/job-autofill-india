@@ -1,0 +1,35 @@
+name: Site support
+description: A job site or ATS doesn't fill well
+labels: ["site-support", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks! Field labels are the most useful thing you can share. **Never paste real personal data.**"
+  - type: input
+    id: site
+    attributes:
+      label: Site or ATS
+      placeholder: e.g. iimjobs.com, SuccessFactors, careers.example.com
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Example public job URL (optional)
+      description: Remove any personal or invite tokens from the URL.
+  - type: textarea
+    id: fields
+    attributes:
+      label: Fields that were wrong or skipped
+      description: Copy the visible label text and the field type (text, dropdown, radio, date...).
+      placeholder: |
+        "Current CTC (in Lakhs)" - text - left empty
+        "Notice Period" - custom dropdown - stayed amber
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: Form HTML snippet (optional)
+      description: Right-click the field > Inspect > copy the outer HTML. Remove personal data.
+      render: html

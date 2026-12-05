@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Apply — Senior Engineer (JAF Pro harness)</title>
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <style>
+    body { font: 14px system-ui; margin: 24px; max-width: 760px; }
+    .q { margin: 12px 0; } label, .qt { display: block; font-weight: 600; margin-bottom: 4px; }
+    input[type=text], input[type=number], input[type=email], select, textarea { width: 320px; padding: 4px; }
+    .err { color: #b91c1c; font-size: 12px; }
+    .dd { position: relative; width: 320px; }
+    .dd button { width: 100%; text-align: left; padding: 5px; }
+    .dd ul { position: absolute; z-index: 5; left: 0; right: 0; margin: 0; padding: 0; list-style: none; background: #fff; border: 1px solid #999; }
+    .dd li { padding: 5px; cursor: pointer; } .dd li:hover { background: #eef; }
+    iframe { width: 100%; height: 230px; border: 1px dashed #999; }
+    pre { background: #f4f4f4; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Apply: Senior Engineer (React harness)</h1>
+  <div id="root"></div>
+  <h2>Cross-origin iframe (like an ATS embed)</h2>
+  <iframe id="ats" title="ats"></iframe>
+  <h2>Third-party widget iframe (widget.test, a different site — must not auto-fill)</h2>
+  <iframe id="widget" title="widget" style="height:130px"></iframe>
+  <script>
+    document.getElementById('ats').src = location.protocol + '//127.0.0.1:' + (Number(location.port) + 1) + '/iframe.html';
+    document.getElementById('widget').src = location.protocol + '//widget.test:' + (Number(location.port) + 2) + '/widget.html';
+  </script>
+  <script>
+    const e = React.createElement;
+    const OPTIONS = ['LinkedIn (Job Posting)', 'Naukri', 'Employee Referral', 'Company Website'];
+
+    function Dropdown({ value, onChange }) {
+      const [open, setOpen] = React.useState(false);
+      return e('div', { className: 'dd' },
+        e('span', { id: 'src-label', className: 'qt' }, 'How did you hear about us?'),
+        e('button', { type: 'button', role: 'combobox', 'aria-haspopup': 'listbox', 'aria-expanded': String(open), 'aria-labelledby': 'src-label', 'aria-controls': 'src-list', onClick: () => setOpen((o) => !o) }, value || 'Select...'),
+        open && e('ul', { id: 'src-list', role: 'listbox' },
+          OPTIONS.map((o) => e('li', { key: o, role: 'option', 'aria-selected': String(o === value), onClick: () => { onChange(o); setOpen(false); } }, o))));
+    }
+
+    function App() {
+      const [s, setS] = React.useState({ firstName: '', lastName: '', email: '', phone: '', city: 'Mumbai', ctc: '', ectc: '', notice: '', exp: '', source: '', relocate: '', why: '', cover: '', consent: false, gender: '' });
+      const [touched, setTouched] = React.useState({});
+      const set = (k) => (ev) => setS((p) => ({ ...p, [k]: ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value }));
+      const blur = (k) => () => setTouched((t) => ({ ...t, [k]: true }));
+      const req = (k) => touched[k] && !s[k] ? e('div', { className: 'err', 'data-err': k }, 'This field is required') : null;
+      const text = (k, label, type = 'text', extra = {}) => e('div', { className: 'q' },
+        e('label', { htmlFor: k }, label), e('input', { id: k, type, value: s[k], onChange: set(k), onBlur: blur(k), ...extra }), req(k));
+      return e('form', { onSubmit: (ev) => { ev.preventDefault(); window.__SUBMITTED__ = (window.__SUBMITTED__ || 0) + 1; } },
+        text('firstName', 'First Name *'),
+        text('lastName', 'Last Name *'),
+        text('email', 'Email *', 'email'),
+        text('phone', 'Mobile Number *', 'tel', { placeholder: '10 digit mobile' }),
+        text('city', 'Current City'),
+        text('ctc', 'Current CTC (in LPA) *'),
+        text('ectc', 'Expected CTC (INR per annum)', 'number'),
+        e('div', { className: 'q' }, e('label', { htmlFor: 'notice' }, 'Notice Period *'),
+          e('select', { id: 'notice', value: s.notice, onChange: set('notice'), onBlur: blur('notice') },
+            ['', 'Immediate', '15 Days', '30 Days', '60 Days', '90 Days', 'Serving Notice Period'].map((o) => e('option', { key: o, value: o }, o || 'Select notice period'))), req('notice')),
+        e('div', { className: 'q' }, e('label', { htmlFor: 'exp' }, 'Total years of experience'),
+          e('select', { id: 'exp', value: s.exp, onChange: set('exp') },
+            ['', '0-2 years', '2-4 years', '4-6 years', '6+ years'].map((o) => e('option', { key: o, value: o }, o || '-- Select --')))),
+        e('div', { className: 'q' }, e(Dropdown, { value: s.source, onChange: (v) => setS((p) => ({ ...p, source: v })) })),
+        e('fieldset', { className: 'q' }, e('legend', null, 'Are you willing to relocate?'),
+          ['Yes', 'No'].map((o) => e('label', { key: o, style: { display: 'inline', fontWeight: 400, marginRight: 12 } },
+            e('input', { type: 'radio', name: 'relocate', value: o, checked: s.relocate === o, onChange: set('relocate') }), ' ', o))),
+        e('div', { className: 'q' }, e('label', { htmlFor: 'why' }, 'Why do you want to join us?'), e('textarea', { id: 'why', rows: 3, value: s.why, onChange: set('why') })),
+        e('div', { className: 'q' }, e('label', { htmlFor: 'cover' }, 'Cover Letter'), e('textarea', { id: 'cover', rows: 4, value: s.cover, onChange: set('cover') })),
+        e('div', { className: 'q' }, e('label', { htmlFor: 'resume' }, 'Resume/CV *'), e('input', { id: 'resume', type: 'file', accept: '.pdf,.doc,.docx' })),
+        e('div', { className: 'q' }, e('label', null, e('input', { type: 'checkbox', checked: s.consent, onChange: set('consent') }), ' I consent to the privacy policy')),
+        e('button', { type: 'submit', id: 'submit-btn' }, 'Submit application'),
+        e('pre', { id: 'state' }, JSON.stringify(s, null, 1)));
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(e(App));
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output (load dist/ unpacked after `npm run build`; release zips are attached to GitHub Releases)
+dist/
+*.zip
+*.crx
+*.pem
+
+# E2E artifacts (curated screenshots live in docs/screenshots)
+tests/e2e/shots/
+tests/e2e/.profile*/
+
+# Personal data: never commit real profiles or backups
+*profile*.json
+!tests/e2e/fixture.json
+!**/profile-schema.json
+job-autofill-backup*.json
+
+# Env / editor / OS
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+coverage/

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ATS iframe</title>
+<style>body{font:14px system-ui;margin:10px} .q{margin:8px 0} label{display:block;font-weight:600}</style></head>
+<body>
+  <form id="f" onsubmit="event.preventDefault(); window.__SUBMITTED__ = 1;">
+    <div class="q"><label for="pin">Pincode</label><input id="pin" name="pin"></div>
+    <div class="q"><label for="dob">Date of Birth (DD/MM/YYYY)</label><input id="dob" name="dob"></div>
+    <div class="q"><label for="deg">Highest Qualification</label><input id="deg" name="deg"></div>
+    <div class="q"><label for="gender">Gender</label>
+      <select id="gender" name="gender"><option value="">Select</option><option value="M">Male</option><option value="F">Female</option><option value="X">Prefer not to say</option></select></div>
+    <button type="submit">Next</button>
+  </form>
+</body>
+</html>
