@@ -20,7 +20,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - name: Guard: no network APIs in source or build
+      - name: "Guard: no network APIs in source or build"
         run: |
           if grep -rEn "\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(" src/ dist/; then
             echo "::error::Network API found. This extension must stay local-only."; exit 1
